@@ -1,0 +1,8 @@
+steps:
+  - name : 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'us-central1-docker.pkg.dev/${PROJECT_ID}/rwt-docker-repo/my-website:$BUILD_ID', '.']
+
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'us-central1-docker.pkg.dev/${PROJECT_ID}/rwt-docker-repo/my-website:$BUILD_ID']
+
+serviceAccount: 'projects/gcp-intern-poc/serviceAccounts/rwt-cloud-build@gcp-intern-poc.iam.gserviceaccount.com'
